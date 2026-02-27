@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Form</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f0f4f8;
+      font-family: Georgia, serif;
+      padding: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      padding: 40px 36px;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      color: #1a202c;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: #718096;
+      margin-bottom: 28px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: bold;
+      color: #4a5568;
+      margin-bottom: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1px solid #cbd5e0;
+      border-radius: 5px;
+      font-size: 0.95rem;
+      color: #2d3748;
+      background: #fafafa;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #4299e1;
+      box-shadow: 0 0 0 3px rgba(66,153,225,0.15);
+      background: #fff;
+    }
+
+    textarea { resize: vertical; min-height: 110px; }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .required { color: #e53e3e; margin-left: 2px; }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #3182ce;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-size: 1rem;
+      font-family: inherit;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s;
+    }
+
+    button:hover { background: #2b6cb0; }
+
+    .success {
+      display: none;
+      text-align: center;
+      padding: 14px;
+      background: #f0fff4;
+      border: 1px solid #9ae6b4;
+      border-radius: 5px;
+      color: #276749;
+      font-size: 0.92rem;
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Contact Us</h1>
+  <p class="subtitle">Fill out the form and we'll get back to you shortly.</p>
+
+  <form id="contactForm" novalidate>
+
+    <div class="row">
+      <div class="field">
+        <label>First Name <span class="required">*</span></label>
+        <input type="text" name="firstName" placeholder="Jane" required />
+      </div>
+      <div class="field">
+        <label>Last Name <span class="required">*</span></label>
+        <input type="text" name="lastName" placeholder="Doe" required />
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Email <span class="required">*</span></label>
+      <input type="email" name="email" placeholder="jane@example.com" required />
+    </div>
+
+    <div class="field">
+      <label>Phone</label>
+      <input type="tel" name="phone" placeholder="+1 (555) 000-0000" />
+    </div>
+
+    <div class="field">
+      <label>Subject <span class="required">*</span></label>
+      <select name="subject" required>
+        <option value="">Select a subject…</option>
+        <option>General Inquiry</option>
+        <option>Support</option>
+        <option>Billing</option>
+        <option>Feedback</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Message <span class="required">*</span></label>
+      <textarea name="message" placeholder="Write your message here…" required></textarea>
+    </div>
+
+    <button type="submit">Send Message</button>
+
+    <div class="success" id="successMsg">
+      ✅ Thanks! Your message has been sent. We'll be in touch soon.
+    </div>
+
+  </form>
+</div>
+
+<script>
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (!this.checkValidity()) {
+      this.reportValidity();
+      return;
+    }
+    document.getElementById('successMsg').style.display = 'block';
+    this.reset();
+  });
+</script>
+
+</body>
+</html>
